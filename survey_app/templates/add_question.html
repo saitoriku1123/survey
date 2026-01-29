@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>「{{ survey.title }}」に質問を追加</h1>
+    <form method="post">
+        質問内容: <input type="text" name="question" placeholder="例: 好きな色は何ですか？" required><br>
+        選択肢 (カンマ区切り): <input type="text" name="choices" placeholder="赤,青,黄色" required><br>
+        <button type="submit">質問を追加保存</button>
+    </form>
+    <br>
+    <a href="/">キャンセルして戻る</a>
+{% endblock %}

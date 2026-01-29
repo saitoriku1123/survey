@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>新規アンケート作成</h1>
+    <form method="post">
+        タイトル: <input type="text" name="title" required><br>
+        質問: <input type="text" name="question" required><br>
+        選択肢 (カンマ区切り): <input type="text" name="choices" placeholder="例: はい,いいえ,わからない" required><br>
+        <button type="submit">作成</button>
+    </form>
+{% endblock %}

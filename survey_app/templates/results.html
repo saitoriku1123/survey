@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>「{{ survey.title }}」の集計結果</h1>
+    {% for r in results %}
+        <h3>{{ r.question }}</h3>
+        <ul>
+            {% for c in r.counts %}
+                <li>{{ c.text }}: <strong>{{ c.count }}</strong> 票</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+    <a href="/">一覧に戻る</a>
+{% endblock %}

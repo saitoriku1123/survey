@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>アンケート一覧</h1>
+    <div class="card">
+        {% for s in surveys %}
+        <div class="survey-item">
+            <strong>{{ s.title }}</strong>
+            <div class="btn-group">
+                <a href="/survey/{{ s.id }}/answer" class="btn-small">回答</a>
+                <a href="/survey/{{ s.id }}/add_question" class="btn-small">質問追加</a>
+                <a href="/survey/{{ s.id }}/results" class="btn-small">結果</a>
+            </div>
+        </div>
+        {% endfor %}
+        
+        {% if not surveys %}
+            <p>まだアンケートがありません。右上の「新規作成」から作成しましょう！</p>
+        {% endif %}
+    </div>
+{% endblock %}

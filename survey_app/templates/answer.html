@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>{{ survey.title }} に回答</h1>
+    <form method="post">
+        {% for q in survey.questions %}
+            <p>{{ q.text }}</p>
+            {% for c in q.choices %}
+                <input type="radio" name="question_{{ q.id }}" value="{{ c.id }}" required> {{ c.text }}<br>
+            {% endfor %}
+        {% endfor %}
+        <br><button type="submit">回答を送信</button>
+    </form>
+{% endblock %}

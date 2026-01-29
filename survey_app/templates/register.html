@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>ユーザ登録</h1>
+    <form method="post">
+        名前: <input type="text" name="username" required><br>
+        メール: <input type="email" name="email" required><br>
+        <button type="submit">登録</button>
+    </form>
+{% endblock %}
